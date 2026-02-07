@@ -84,18 +84,14 @@ public class DevDataLoader implements CommandLineRunner {
     }
 
     private BigDecimal findPrice(UUID supplierId, FruitType type, LocalDate date) {
-        List<SupplierPrice> prices = supplierPriceRepository
-                .findBySupplierAndProductAndDate(
+        return supplierPriceRepository
+                .findFirstBySupplierAndProductTypeAndPeriodStartLessThanEqualAndPeriodEndGreaterThanEqualOrderByPeriodStartDesc(
                         Supplier.builder().id(supplierId).build(),
                         type,
+                        date,
                         date
-                );
-        if (prices.isEmpty()) return BigDecimal.ZERO;
-        // взять последний по period_start
-        return prices.stream()
-                .sorted((a,b) -> b.getPeriodStart().compareTo(a.getPeriodStart()))
-                .findFirst()
-                .get()
-                .getPricePerKg();
+                )
+                .map(SupplierPrice::getPricePerKg)
+                .orElse(BigDecimal.ZERO);
     }
 }

@@ -4,7 +4,7 @@ import com.example.severstal.controllers.dto.PriceRequest;
 import com.example.severstal.exceptions.OverlappingPricePeriodException;
 import com.example.severstal.models.entites.Supplier;
 import com.example.severstal.models.entites.SupplierPrice;
-import com.example.severstal.repositories.SupplierPriceRepository;
+import com.example.severstal.repository.SupplierPriceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
